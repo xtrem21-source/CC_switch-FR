@@ -1,8 +1,8 @@
 # CC Switch — French interface
 
 **French translation of [CC Switch](https://github.com/farion1231/cc-switch) 4.0.48.**
-The whole interface is translated, French is the default language, and the six original
-languages (中文, English, 日本語, Türkçe, 繁體中文) stay available.
+The whole interface is translated, French is the default language, and the eight original
+languages (中文, 繁體中文, English, Deutsch, 日本語, 한국어, Русский, Türkçe) stay available.
 
 > Independent project, not affiliated with `farion1231/cc-switch`. The upstream code is MIT;
 > this translation derives from it. See [NOTICE.md](NOTICE.md).

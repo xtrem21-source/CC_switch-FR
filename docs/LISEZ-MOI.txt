@@ -1,7 +1,7 @@
-CC SWITCH - VERSION FRANÇAISE (4.0.14)
+CC SWITCH - VERSION FRANÇAISE (4.0.48)
 =====================================
 
-Ce dossier contient la version française de CC Switch 4.0.14
+Ce dossier contient la version française de CC Switch 4.0.48
 (interface entièrement traduite, démarrage en français par défaut)
 et tout ce qu'il faut pour l'appliquer, la mettre à jour ou revenir
 en arrière.
@@ -13,8 +13,7 @@ CONTENU
   Restaurer-CC-Switch.bat          Remet la version officielle
   patch\cc-switch.exe              Le programme compilé, interface française
   old\cc-switch.exe                Programme officiel de cette version (restauration)
-  old\4.0.14\                      Version française installée avant la mise à jour
-  old\4.0.12\cc-switch.exe         Sauvegarde de l'ancienne version 4.0.12
+  old\<version>\                   Versions installées avant les mises à jour
   old\settings.json                Sauvegarde de votre configuration d'origine
   fichiers-modifies\               Sources modifiées
   fichiers-modifies\cc-switch-fr.patch   Diff complet (git apply)
@@ -85,34 +84,36 @@ VÉRIFICATION DES PRÉREQUIS
 
 COMMENT REVENIR EN ARRIÈRE
 --------------------------
-  Double-cliquez sur « Restaurer-CC-Switch.bat » (retour à la 4.0.14
-  officielle). Pour revenir à la 4.0.12, copiez old\4.0.12\cc-switch.exe
+  Double-cliquez sur « Restaurer-CC-Switch.bat » (retour à la 4.0.48
+  officielle). Pour revenir à une version antérieure conservée, copiez
+  old\<version>\cc-switch.exe
   dans %LOCALAPPDATA%\Programs\CC Switch\.
 
 CE QUI A ÉTÉ MODIFIÉ
 --------------------
-  - Ajout de la langue « fr » : src\i18n\locales\fr.json (4 200 clés).
-  - Enregistrement dans i18next + langue par défaut = français
-    (src\i18n\index.ts), avec mise à jour de <html lang>.
-  - Option « Français » dans Paramètres → Langue, pour les 6 langues.
-  - Type Language étendu (src\types.ts, src\hooks\useSettingsForm.ts).
-  - Tri alphabétique localisé fr-FR (src\hooks\useDragSort.ts).
+  - Ajout de la langue « fr » : src\i18n\locales\fr.json (4 988 clés).
+  - Registre des langues (src\i18n\languages.ts) : l'entrée « fr » câble
+    le sélecteur et les réglages.
+  - Enregistrement dans i18next (src\i18n\index.ts).
+  - Type Language étendu (src\types.ts).
+  - Réglages Rust : language = "fr" conservé à la sauvegarde
+    (src-tauri\src\settings.rs).
+  - Menu de la zone de notification et panneau rapide traduits
+    (src-tauri\src\tray.rs, src-tauri\src\tray_panel.rs).
+  - Info.plist (macOS) et fixture de tests (tests\config\languages.json).
   - Lexique harmonisé : « fournisseur » partout (plus de « prestataire »),
     « Session » et non « Séance », « Enregistrer » et non « Sauvegarder »,
     « Effacer » et non « Clair », « Minimiser la fenêtre », etc.
 
-  L'application est recompilée depuis les sources officielles v4.0.14
+  L'application est recompilée depuis les sources officielles v4.0.48
   (licence MIT, dépôt farion1231/cc-switch).
 
 VÉRIFICATIONS EFFECTUÉES
 ------------------------
-  - Mise à jour officielle 4.0.12 → 4.0.14 appliquée et vérifiée.
-  - Patch français appliqué sur la 4.0.14, puis interface contrôlée en
-    direct : langue = fr, menus et pages en français.
-  - Script de mise à jour testé de bout en bout : téléchargement,
-    francisation, compilation, installation, relance — interface
-    française au redémarrage (langue = fr, aucun texte anglais résiduel
-    sur les écrans vérifiés).
+  - Portage sur la 4.0.48 : interface contrôlée en direct (fenêtre
+    principale, menu tray, panneau rapide, menus déroulants), langue = fr.
+  - Historique 4.0.14 : mise à jour 4.0.12 → 4.0.14 appliquée, patch
+    français contrôlé, script de mise à jour testé de bout en bout.
 
 LIMITES CONNUES
 ---------------
@@ -123,7 +124,7 @@ LIMITES CONNUES
     demander une relecture. Les chaînes non traduites s'affichent
     automatiquement en anglais (jamais de texte vide ni d'erreur).
   - Les noms propres (Claude, Codex, fournisseurs, modèles) restent tels quels.
-  - Le menu de la zone de notification Windows n'est pas concerné.
+  - Les textes fournis dynamiquement par les fournisseurs restent dans leur langue.
 
 DÉSINSTALLATION
 ---------------

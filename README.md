@@ -1,8 +1,8 @@
 # CC Switch — interface française
 
 **Traduction française de [CC Switch](https://github.com/farion1231/cc-switch) 4.0.48.**
-L'interface est entièrement traduite, le français est la langue par défaut, et les six langues
-d'origine (中文, English, 日本語, Türkçe, 繁體中文) restent disponibles.
+L'interface est entièrement traduite, le français est la langue par défaut, et les huit langues
+d'origine (中文, 繁體中文, English, Deutsch, 日本語, 한국어, Русский, Türkçe) restent disponibles.
 
 > Projet **indépendant**, non affilié à `farion1231/cc-switch`. Le code d'origine est sous
 > licence MIT ; cette traduction en dérive. Voir [NOTICE.md](NOTICE.md).
