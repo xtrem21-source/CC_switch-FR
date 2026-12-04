@@ -109,7 +109,7 @@ def sem_i18n_index(text):
         line = indent + 'fr: () => import("./locales/fr.json"),'
         return text[: match.end()] + "\n" + line + text[match.end():]
 
-    # Architecture 4.0.14 : imports statiques + resources.
+    # Architecture imports statiques + resources (en place depuis la 4.0.14).
     changed = False
     if './locales/fr.json' not in text:
         new, count = re.subn(
