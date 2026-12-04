@@ -1,0 +1,13 @@
+=== install start 04/12/2026 20:09:07,63 === 
+version installee : 4.0.48 
+ancienne version archivee dans old\4.0.48 
+        1 fichier(s) copi‚(s).
+        1 fichier(s) copi‚(s).
+binaire installe 
+langue reglee sur fr 
+=== install OK 04/12/2026 20:09:13,91 â€” nouvelle version : 4.0.48 === 
+=== install manuelle FR-r2 (correctif tray_panel) 2026-12-04 20:40:18 ===
+FR r1 archive -> old/4.0.48/cc-switch-FR-r1-tray-manquant.exe
+patch/cc-switch.exe mis a jour
+binaire installe dans J:\CC-Switch
+"language":  "fr"

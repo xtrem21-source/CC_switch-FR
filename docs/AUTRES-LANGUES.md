@@ -4,17 +4,23 @@ Le patch est un **pack de locale**, pas un bricolage franco-français. Remplacer
 code de langue est mécanique ; l'outillage autour, lui, est câblé sur le français et demande un
 renommage (liste en fin de document).
 
+> Ancres à jour de la **4.0.48**. Sur la 4.0.14, l'interface web se câblait dans trois fichiers
+> de plus (`useSettingsForm.ts`, `useDragSort.ts`, `GeneralSection.tsx`) : l'amont les dérive
+> désormais de `src/i18n/languages.ts`.
+
 ## Ce que fait le patch
 
 | Étape | Fichier | Effet |
 |---|---|---|
 | 1. dictionnaire | `src/i18n/locales/<code>.json` | les chaînes |
-| 2. enregistrement | `src/i18n/index.ts` | import, `resources`, `isLanguage`, détection navigateur |
-| 3. langue par défaut | `src/i18n/index.ts` | `DEFAULT_LANGUAGE` |
+| 2. registre des langues | `src/i18n/languages.ts` | entrée `<code>` : dérive le sélecteur, les réglages et le repli |
+| 3. enregistrement | `src/i18n/index.ts` | import, `resources`, détection navigateur |
 | 4. type | `src/types.ts` | union `Language` |
-| 5. réglages | `src/hooks/useSettingsForm.ts` | type, normalisation, repli |
-| 6. tri | `src/hooks/useDragSort.ts` | collation localisée (`fr-FR` → `<code>-<RÉGION>`) |
-| 7. sélecteur | `src/components/settings/sections/GeneralSection.tsx` | une entrée de plus |
+| 5. réglages Rust | `src-tauri/src/settings.rs` | constante `LANGUAGES` : sinon `<code>` est effacé à la sauvegarde |
+| 6. menu tray | `src-tauri/src/tray.rs` | bras `<code>` de `TrayTexts` + routage des locales `<code>*` |
+| 7. panneau rapide | `src-tauri/src/tray_panel.rs` | bras `<code>` de `PanelTexts` |
+| 8. tests | `tests/config/languages.json` | fixture partagée front/backend |
+| 9. macOS | `src-tauri/Info.plist` | `<code>` dans `CFBundleLocalizations` |
 
 ## Pas à pas (exemple : espagnol, `es`)
 
@@ -24,21 +30,17 @@ Copie `src/i18n/locales/fr.json` en `src/i18n/locales/es.json` et traduis les va
 **Conserve chaque `{{variable}}`** : i18next substitue `{{count}}`, `{{app}}`, `{{error}}`…
 Une variable perdue casse l'écran.
 
-### 2. Enregistrer dans i18next — `src/i18n/index.ts`
+### 2. Le registre des langues — `src/i18n/languages.ts`
+
+Ajoute l'entrée `es` au tableau `LANGUAGES` (avec son libellé). C'est ce registre qui pilote le
+formulaire de réglages et le sélecteur : pas besoin de toucher à `useSettingsForm.ts` ni à
+`GeneralSection.tsx`. Vérifie aussi `languageFromLocale` : l'amont retombe sur `en` pour les
+langues qu'il ne connaît pas — l'entrée au tableau suffit normalement.
+
+### 3. Enregistrer dans i18next — `src/i18n/index.ts`
 
 ```ts
 import es from "./locales/es.json";
-
-type Language = "zh" | "zh-TW" | "en" | "ja" | "tr" | "es";
-
-const DEFAULT_LANGUAGE: Language = "es";
-
-const isLanguage = (value: unknown): value is Language =>
-  value === "zh" || value === "zh-TW" || value === "en" ||
-  value === "ja" || value === "tr" || value === "es";
-
-// détection navigateur
-if (navigatorLang?.startsWith("es")) return "es";
 
 const resources = {
   es: { translation: es },
@@ -47,43 +49,47 @@ const resources = {
 };
 ```
 
-Garde `fallbackLng: "en"` : une clé non traduite retombe sur l'anglais, jamais sur du vide.
-
-### 3. `<html lang>`
-
-Le code existant fait `document.documentElement.lang = lng === "zh" ? "zh-CN" : lng;`.
-Ajoute un cas seulement si ta langue a besoin d'une région (`pt` → `pt-BR`, par exemple).
+Et le chargeur de locale (`LOCALE_LOADERS`) : ajoute `"es"`. Garde `fallbackLng: "en"` : une clé
+non traduite retombe sur l'anglais, jamais sur du vide.
 
 ### 4. Les types — `src/types.ts`
 
 ```ts
-language?: "en" | "zh" | "zh-TW" | "ja" | "tr" | "es";
+language?: "en" | "zh" | "zh-TW" | "de" | "ja" | "ko" | "ru" | "tr" | "es";
 ```
 
-### 5. Le formulaire de réglages — `src/hooks/useSettingsForm.ts`
+### 5. Les réglages Rust — `src-tauri/src/settings.rs`
 
-Mets à jour le type `Language` et **toutes** les comparaisons à `"fr"` : le repli par défaut
-(`if (!lang) return "es"`), la branche de normalisation et le contrôle de validité.
-
-### 6. Le tri — `src/hooks/useDragSort.ts`
-
-```ts
-: i18n.language === "es"
-  ? "es-ES"
-  : "en"
+```rust
+pub(crate) const LANGUAGES: &[&str] = &["zh", "zh-TW", "en", "de", "ja", "ko", "ru", "tr", "es"];
 ```
 
-L'étiquette de collation pilote l'ordre alphabétique (accents, `ñ`, digrammes). Utilise
-l'étiquette complète, pas le code seul.
+**Obligatoire** : `normalize()` filtre `language` sur ce tableau. Sans l'entrée `es`, la langue
+est effacée silencieusement à chaque sauvegarde des réglages.
 
-### 7. Le sélecteur — `GeneralSection.tsx`
+### 6. Le menu tray — `src-tauri/src/tray.rs`
 
-```tsx
-{ value: "es", labelKey: "settings.languageOptionSpanish" },
-```
+Deux endroits :
 
-Ajoute `settings.languageOptionSpanish` dans **tous** les fichiers de locale, sinon le sélecteur
-affiche une clé brute pour les utilisateurs des autres langues.
+- `map_locale_to_tray_language` : une branche `else if locale == "es" || locale.starts_with("es-")`
+  avant le repli `en` ;
+- `TrayTexts::from_language` : un bras `"es" => Self { … }` complet (~65 chaînes).
+
+### 7. Le panneau rapide — `src-tauri/src/tray_panel.rs`
+
+`PanelTexts::from_language` : un bras `"es" => Self { … }` (17 chaînes). **Piège** : c'est un
+`match` distinct de celui du menu tray — n'en rater qu'un laisse le panneau dans la langue de
+repli (le chinois) alors que le reste est traduit.
+
+### 8. La fixture de tests — `tests/config/languages.json`
+
+Le test `languages_match_shared_fixture` compare le registre TypeScript et la constante Rust à
+ce fichier. Ajoute `"es"` à la liste, `"es": "es"` et le mappage régional éventuel
+(`"es-MX": "es"`). Sinon `cargo test` échoue.
+
+### 9. macOS — `src-tauri/Info.plist`
+
+Ajoute `<string>es</string>` dans le tableau `CFBundleLocalizations`.
 
 ## L'outillage, lui, est câblé sur le français
 
@@ -92,7 +98,7 @@ Ces fichiers ne suivent pas le code de langue automatiquement :
 | Fichier | Ce qu'il faut changer |
 |---|---|
 | `outils/Maj-CC-Switch-FR.ps1` | chemin `$FrFile`, argument `fr.json`, langue par défaut `fr`, nom du script appelé |
-| `outils/prep_sources.py` | code de langue et table de lexique |
+| `outils/prep_sources.py` | code de langue, table de lexique, règles sémantiques |
 | `outils/fill_fr_gaps.py` | argument `--fr`, fichier cible |
 | `Mettre-a-jour-CC-Switch-FR.bat` | nom du script appelé |
 | `Appliquer-CC-Switch-FR.bat` | l'écriture `language='fr'` dans `settings.json` |
@@ -105,11 +111,14 @@ Un renommage suffit : il n'y a pas de registre caché.
 1. `pnpm install && pnpm tauri build` dans l'arbre upstream avec ta locale ajoutée.
 2. Lance, puis vérifie : Réglages → Langue propose ta langue, l'interface bascule, aucune clé
    brute, aucune chaîne vide.
-3. Cherche les libellés tronqués sur les boutons et dans les tableaux — c'est là que les
+3. **Vérifie le menu de la zone de notification ET le panneau rapide** : ce sont deux `match`
+   Rust distincts, c'est là qu'une langue oubliée se cache.
+4. Cherche les libellés tronqués sur les boutons et dans les tableaux — c'est là que les
    traductions longues cassent.
-4. Vérifie le tri d'une liste contenant des accents.
+5. Vérifie le tri d'une liste contenant des accents.
 
 ## Garder plusieurs langues
 
 `fr.json` et `es.json` peuvent coexister : enregistre les deux dans `resources`, ajoute les deux
-entrées au sélecteur. La langue par défaut reste une seule constante ; le repli reste `en`.
+entrées au registre `LANGUAGES` (TypeScript **et** Rust) et aux deux `match` du tray. La langue
+par défaut reste une seule constante ; le repli reste `en`.

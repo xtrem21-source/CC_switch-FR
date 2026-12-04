@@ -27,21 +27,36 @@ Mettre-a-jour-CC-Switch-FR.bat
 Tout échec laisse l'installation **intacte** : le binaire n'est remplacé qu'après une compilation
 réussie, et le journal de `journaux\` nomme l'étape fautive.
 
-## Les six fichiers modifiés
+## Les fichiers modifiés
+
+Depuis la 4.0.48, l'amont dérive le formulaire de réglages et le sélecteur de langue de
+`src/i18n/languages.ts` : l'entrée `fr` dans ce registre suffit à câbler l'interface web. Côté
+Rust, deux `match` de traduction (menu tray et panneau rapide) et la normalisation des réglages
+doivent connaître `fr`, sinon la langue est effacée à la sauvegarde ou retombe sur le chinois.
 
 | Fichier | Rôle dans la francisation |
 |---|---|
-| `src/i18n/locales/fr.json` | dictionnaire complet (4 200 clés) |
-| `src/i18n/index.ts` | enregistrement i18next, langue par défaut `fr`, `<html lang>` |
+| `src/i18n/locales/fr.json` | dictionnaire complet (4 988 clés) |
+| `src/i18n/index.ts` | enregistrement i18next, chargement de la locale `fr` |
+| `src/i18n/languages.ts` | registre des langues : entrée `fr` (dérive réglages et sélecteur) |
 | `src/types.ts` | type `Language` étendu à `fr` |
-| `src/hooks/useSettingsForm.ts` | formulaire de réglages : langue `fr` |
-| `src/hooks/useDragSort.ts` | tri alphabétique localisé `fr-FR` |
-| `src/components/settings/sections/GeneralSection.tsx` | entrée « Français » du sélecteur |
+| `src-tauri/src/settings.rs` | normalisation : `language: "fr"` conservé (constante `LANGUAGES`) |
+| `src-tauri/src/tray.rs` | menu tray : bras `fr` de `TrayTexts` + routage des locales `fr*` |
+| `src-tauri/src/tray_panel.rs` | panneau rapide : bras `fr` de `PanelTexts` |
+| `src-tauri/Info.plist` | `fr` dans `CFBundleLocalizations` (macOS) |
+| `tests/config/languages.json` | fixture partagée front/backend : entrée `fr` |
+
+Sur la 4.0.14, trois fichiers de plus étaient modifiés (`useSettingsForm.ts`, `useDragSort.ts`,
+`GeneralSection.tsx`) ; l'amont les dérive désormais de `languages.ts`.
+
+**Piège connu** : la 4.0.48 porte les textes du tray dans **deux** `match` distincts —
+`TrayTexts::from_language` (`tray.rs`) et `PanelTexts::from_language` (`tray_panel.rs`). N'en
+rater qu'un laisse le menu ou le panneau en chinois alors que le reste est en français.
 
 ## Appliquer le patch à la main
 
 ```powershell
-git clone --depth 1 --branch v4.0.14 https://github.com/farion1231/cc-switch.git
+git clone --depth 1 --branch v4.0.48 https://github.com/farion1231/cc-switch.git
 cd cc-switch
 git apply --3way ..\fichiers-modifies\cc-switch-fr.patch
 pnpm install
@@ -62,12 +77,11 @@ Le binaire produit se trouve dans `src-tauri\target\release\cc-switch.exe`.
 ## Vérifications de référence
 
 - L'application démarre et l'interface est en français.
-- Paramètres → Langue propose les six langues.
+- Paramètres → Langue propose le français et les langues d'origine.
 - Aucun texte vide ; une clé absente retombe sur l'anglais.
 - Le tri des listes respecte l'ordre alphabétique français (accents).
 
 ## Limites
 
-- Le menu de la zone de notification Windows n'est pas traduit (texte natif de l'application).
 - Les textes fournis dynamiquement par les fournisseurs restent dans leur langue.
 - Les textes d'aide très longs sont perfectibles : traduction assistée, relue par écrans.

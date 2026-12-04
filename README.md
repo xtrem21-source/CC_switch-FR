@@ -1,6 +1,6 @@
 # CC Switch — interface française
 
-**Traduction française de [CC Switch](https://github.com/farion1231/cc-switch) 4.0.14.**
+**Traduction française de [CC Switch](https://github.com/farion1231/cc-switch) 4.0.48.**
 L'interface est entièrement traduite, le français est la langue par défaut, et les six langues
 d'origine (中文, English, 日本語, Türkçe, 繁體中文) restent disponibles.
 
@@ -15,10 +15,10 @@ d'origine (中文, English, 日本語, Türkçe, 繁體中文) restent disponibl
 
 | Élément | Valeur |
 |---|---|
-| Version upstream ciblée | **4.0.14** |
-| Version de cette traduction | **4.0.14-fr.2** (documentation ; binaire `fr.1`) |
-| Clés traduites | **4 200** (`src/i18n/locales/fr.json`) |
-| Binaire compilé | release **`v4.0.14-fr.1`** — `cc-switch.exe` (41,7 Mo) |
+| Version upstream ciblée | **4.0.48** |
+| Version de cette traduction | **4.0.48-fr.1** |
+| Clés traduites | **4 988** (`src/i18n/locales/fr.json`) |
+| Binaire compilé | release **`v4.0.48-fr.1`** — `cc-switch.exe` (58,0 Mo) |
 | Licence | MIT (upstream et traduction) |
 
 ## Ce que contient ce dépôt
@@ -40,7 +40,7 @@ Deux chemins, selon que tu veux le binaire prêt à l'emploi ou une reconstructi
 
 ### A. Binaire prêt (le plus simple)
 
-1. Télécharge `cc-switch.exe` depuis la [release `v4.0.14-fr.1`](../../releases/latest).
+1. Télécharge `cc-switch.exe` depuis la [release `v4.0.48-fr.1`](../../releases/latest).
 2. Place-le dans `patch\` (à côté des `.bat`).
 3. Ferme CC Switch, puis double-clique **`Appliquer-CC-Switch-FR.bat`**.
 
@@ -71,19 +71,22 @@ l'étape fautive.
 Restaurer-CC-Switch.bat
 ```
 
-Remet la 4.0.14 officielle. Pour revenir à une version antérieure conservée, copie le binaire
+Remet la 4.0.48 officielle. Pour revenir à une version antérieure conservée, copie le binaire
 correspondant dans `%LOCALAPPDATA%\Programs\CC Switch\`.
 
 ## Ce qui a été modifié
 
 | Fichier | Modification |
 |---|---|
-| `src/i18n/locales/fr.json` | ajout de la langue `fr` — 4 200 clés |
-| `src/i18n/index.ts` | enregistrement i18next, langue par défaut `fr`, mise à jour de `<html lang>` |
+| `src/i18n/locales/fr.json` | ajout de la langue `fr` — 4 988 clés |
+| `src/i18n/index.ts` | enregistrement i18next, chargement de la locale `fr` |
+| `src/i18n/languages.ts` | registre des langues : entrée `fr` (dérive le formulaire et les réglages) |
 | `src/types.ts` | type `Language` étendu |
-| `src/hooks/useSettingsForm.ts` | formulaire de réglages : langue `fr` |
-| `src/hooks/useDragSort.ts` | tri alphabétique localisé `fr-FR` |
-| `src/components/settings/sections/GeneralSection.tsx` | option « Français » dans Paramètres → Langue |
+| `src-tauri/src/settings.rs` | normalisation des réglages : `language: "fr"` conservé |
+| `src-tauri/src/tray.rs` | menu de la zone de notification : traductions `fr` + routage des locales `fr*` |
+| `src-tauri/src/tray_panel.rs` | panneau rapide de la barre des tâches : traductions `fr` |
+| `src-tauri/Info.plist` | `fr` dans `CFBundleLocalizations` (macOS) |
+| `tests/config/languages.json` | fixture partagée front/backend : entrée `fr` |
 
 Lexique harmonisé : « fournisseur » (jamais « prestataire »), « Session », « Enregistrer »,
 « Effacer », « Minimiser la fenêtre ».
@@ -101,8 +104,9 @@ du français :
 3. choisir une langue par défaut.
 
 Le français n'est que le pack livré ici. Pour une autre langue, remplace `fr` par ton code dans
-six fichiers source (dictionnaire, enregistrement i18next, union `Language`, normalisation des
-réglages, collation de tri, entrée du sélecteur). Procédure détaillée, ancres comprises :
+les fichiers source (dictionnaire, registre des langues, enregistrement i18next, union `Language`,
+normalisation des réglages, menu de la zone de notification, panneau rapide, fixture de tests,
+`Info.plist`). Procédure détaillée, ancres comprises :
 [docs/AUTRES-LANGUES.md](docs/AUTRES-LANGUES.md) · [English](docs/OTHER-LANGUAGES.md).
 
 Une réserve, dite franchement : les **scripts** s'appellent `…-FR` et l'outillage de mise à jour
@@ -116,7 +120,6 @@ langue est un renommage, pas de la magie — le guide liste chaque endroit.
   par règles et quelques phrases demandent une relecture. Une chaîne non traduite s'affiche en
   anglais — jamais de texte vide ni d'erreur.
 - Les noms propres (Claude, Codex, fournisseurs, modèles) restent inchangés.
-- Le menu de la zone de notification Windows n'est pas traduit.
 - Le binaire n'est pas versionné ici : il est publié dans la release.
 
 ## Intégrité

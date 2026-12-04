@@ -1,5 +1,30 @@
 # Journal des versions
 
+## v4.0.48-fr.1 — 2026-12-04
+
+**Portage de la traduction sur CC Switch 4.0.48.**
+
+- Traduction reprise sur la 4.0.48 : `fr.json` avec **4 988 clés** (nouveaux textes traduits via
+  `fill_fr_gaps.py` + cache, relu à l'écran).
+- L'amont a remodelé sa gestion des langues : le sélecteur et les réglages dérivent désormais de
+  `src/i18n/languages.ts`. L'entrée `fr` dans ce registre remplace les trois retouches de la
+  4.0.14 (`useSettingsForm.ts`, `useDragSort.ts`, `GeneralSection.tsx` — plus nécessaire).
+- **Nouveau : le menu de la zone de notification est traduit.** Deux `match` Rust câblent les
+  textes natifs : `TrayTexts` (`tray.rs`, menu de l'icône) et `PanelTexts` (`tray_panel.rs`,
+  panneau rapide). Chacun reçoit un bras `fr` complet, plus le routage des locales `fr*`.
+- `settings.rs` : la normalisation conserve `language: "fr"` (sinon la langue est effacée à
+  chaque sauvegarde des réglages).
+- `Info.plist` (macOS) et la fixture partagée `tests/config/languages.json` : entrée `fr`.
+- `outils/prep_sources.py` : règles sémantiques 4.0.48 (les ancres de la 4.0.14 ont bougé),
+  nouvelles règles `tray.rs`, `tray_panel.rs`, `settings.rs`, `languages.ts`, fixture, plist ;
+  repli 4.0.14 conservé.
+- Binaire : `cc-switch.exe` (58,0 Mo), compilé depuis le tag `v4.0.48` + le patch, vérifié à
+  l'écran (fenêtre principale, menu tray, panneau rapide, menus déroulants).
+- Correctif en cours de portage : le premier build laissait le panneau rapide en chinois —
+  `PanelTexts::from_language` n'avait pas de bras `fr` ; corrigé et documenté dans
+  [docs/METHODE.md](docs/METHODE.md) (« piège connu »).
+- Journal d'installation : `journaux/install-fr.log`.
+
 ## v4.0.14-fr.2 — 2026-10-17 (documentation, binaire inchangé)
 
 - Ajout de **`README.en.md`** : notice anglaise complète, écrite pour un lecteur anglophone

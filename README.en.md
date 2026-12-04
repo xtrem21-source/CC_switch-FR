@@ -1,6 +1,6 @@
 # CC Switch — French interface
 
-**French translation of [CC Switch](https://github.com/farion1231/cc-switch) 4.0.14.**
+**French translation of [CC Switch](https://github.com/farion1231/cc-switch) 4.0.48.**
 The whole interface is translated, French is the default language, and the six original
 languages (中文, English, 日本語, Türkçe, 繁體中文) stay available.
 
@@ -15,10 +15,10 @@ languages (中文, English, 日本語, Türkçe, 繁體中文) stay available.
 
 | Item | Value |
 |---|---|
-| Upstream version targeted | **4.0.14** |
-| Version of this translation | **4.0.14-fr.2** (documentation; binary `fr.1`) |
-| Translated keys | **4,200** (`src/i18n/locales/fr.json`) |
-| Compiled binary | release **`v4.0.14-fr.1`** — `cc-switch.exe` (41.7 MB) |
+| Upstream version targeted | **4.0.48** |
+| Version of this translation | **4.0.48-fr.1** |
+| Translated keys | **4,988** (`src/i18n/locales/fr.json`) |
+| Compiled binary | release **`v4.0.48-fr.1`** — `cc-switch.exe` (58.0 MB) |
 | Licence | MIT (upstream and translation) |
 
 ## Repository layout
@@ -70,19 +70,22 @@ failing step.
 Restaurer-CC-Switch.bat
 ```
 
-Restores official 4.0.14. To return to an older build kept in `old/`, copy its binary into
+Restores official 4.0.48. To return to an older build kept in `old/`, copy its binary into
 `%LOCALAPPDATA%\Programs\CC Switch\`.
 
 ## What was changed
 
 | File | Change |
 |---|---|
-| `src/i18n/locales/fr.json` | new `fr` locale — 4,200 keys |
-| `src/i18n/index.ts` | i18next registration, default language `fr`, `<html lang>` sync |
+| `src/i18n/locales/fr.json` | new `fr` locale — 4,988 keys |
+| `src/i18n/index.ts` | i18next registration, `fr` locale loading |
+| `src/i18n/languages.ts` | language registry: `fr` entry (drives the settings form and preferences) |
 | `src/types.ts` | `Language` union extended with `fr` |
-| `src/hooks/useSettingsForm.ts` | settings form: `fr` handling |
-| `src/hooks/useDragSort.ts` | French-aware alphabetical sorting (`fr-FR` collation) |
-| `src/components/settings/sections/GeneralSection.tsx` | "Français" entry in Settings → Language |
+| `src-tauri/src/settings.rs` | settings normalisation keeps `language: "fr"` |
+| `src-tauri/src/tray.rs` | notification-area menu: `fr` translations + `fr*` locale routing |
+| `src-tauri/src/tray_panel.rs` | quick panel of the tray icon: `fr` translations |
+| `src-tauri/Info.plist` | `fr` added to `CFBundleLocalizations` (macOS) |
+| `tests/config/languages.json` | shared front/backend fixture: `fr` entry |
 
 Glossary enforced: *fournisseur* (never *prestataire*), *Session*, *Enregistrer*, *Effacer*,
 *Minimiser la fenêtre*.
@@ -99,8 +102,9 @@ the language being French:
 3. pick a default language.
 
 French is simply the pack shipped here. To target another language, replace `fr` with your
-code in six source files (the dictionary, the i18next registration, the `Language` union, the
-settings normalisation, the sorting collation and the language-selector entry). The
+code in the source files (the dictionary, the language registry, the i18next registration, the
+`Language` union, the settings normalisation, the notification-area menu, the quick panel, the
+shared test fixture and `Info.plist`). The
 step-by-step procedure, with the exact anchors, is in
 **[docs/OTHER-LANGUAGES.md](docs/OTHER-LANGUAGES.md)** (English) and
 [docs/AUTRES-LANGUES.md](docs/AUTRES-LANGUES.md) (French).
@@ -116,7 +120,6 @@ them to another language is a rename, not magic — the guide lists every place.
   back to structural rules and a few sentences need review. A missing key falls back to
   English — never an empty string, never an error.
 - Proper nouns (Claude, Codex, providers, models) are left untouched.
-- The Windows notification-area menu is not translated.
 - The binary is not versioned in this repository: it is published as a release asset.
 
 ## Integrity
