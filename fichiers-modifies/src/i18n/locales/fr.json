@@ -1003,7 +1003,12 @@
           "xfce4Terminal": "Terminal Xfce4",
           "alacritty": "Empressement",
           "kitty": "Minou",
-          "ghostty": "Fantôme"
+          "ghostty": "Fantôme",
+          "ptyxis": "Ptyxis",
+          "gnomeConsole": "Console GNOME",
+          "terminator": "Terminator",
+          "wezterm": "WezTerm",
+          "foot": "Foot"
         }
       }
     },
@@ -1243,7 +1248,15 @@
         "invalidResponse": "Le service a renvoyé des données invalides",
         "unavailable": "Le service n'a pas pu fournir de données"
       }
-    }
+    },
+    "browsePlaceholderClaudeDesktop": "par exemple, /home/<your-username>/.config/Claude-3p/configLibrary",
+    "browsePlaceholderMcode": "par exemple, /home/<your-username>/.minimax",
+    "browsePlaceholderKimi": "par exemple, /home/<your-username>/.kimi-code",
+    "browsePlaceholderAgy": "par exemple, /home/<your-username>/.gemini",
+    "browsePlaceholderCopilot": "par exemple, /home/<your-username>/.copilot",
+    "browsePlaceholderWorkbuddy": "par exemple, /home/<your-username>/.workbuddy",
+    "browsePlaceholderCodebuddy": "par exemple, /home/<your-username>/.codebuddy",
+    "browsePlaceholderQoder": "par exemple, /home/<your-username>/.qoder"
   },
   "apps": {
     "claude": "Claude",
@@ -2256,7 +2269,10 @@
     "catalogLiteHint": "Lorsque cette option est activée, le Codex envoie des requêtes Responses Lite pour ce modèle : les définitions d'outils sont entrées dans l'entrée, le raisonnement de tous les tours est inclus et l'utilisation est comptée comme incluant déjà le raisonnement passé, de sorte que le contexte n'est pas compacté tôt en raison d'un raisonnement compté en double. Seuls les relais qui redirigent vers les comptes ChatGPT officiels acceptent ce format ; d'autres en amont peuvent supprimer des outils ou renvoyer des erreurs, alors conservez la valeur par défaut. Redémarrez le Codex après l'avoir modifié.",
     "tierDefaultOff": "Par défaut (désactivé)",
     "tierEnabled": "Activé",
-    "tierDisabled": "Désactivé"
+    "tierDisabled": "Désactivé",
+    "thinkingParamLabel": "Champ de basculement de réflexion",
+    "thinkingParamHint": "Le champ de requête qui indique à l'amont d'activer ou de désactiver la réflexion. Choisissez \"Ne pas envoyer\" lorsque l'amont n'accepte que reasoning_effort et rejette un champ de réflexion.",
+    "thinkingParamNone": "N'envoyez pas"
   },
   "geminiConfig": {
     "envFile": "Variables d'environnement (.env)",
@@ -4430,7 +4446,8 @@
     "agyDesktopHelp": "Antigravity Desktop se met à jour tout seul et ne peut pas être installé ou désinstallé ici. Il partage MCP, les compétences et les invites sous ~/.gemini/config avec Antigravity CLI, et partage la même entrée Antigravity dans la barre latérale.",
     "zcodeHelp": "ZCode est une application de bureau et ne peut pas être installé ou mis à niveau ici ; il se met à jour. CC Switch s'y connecte via son fichier de configuration (~/.zcode/v2/provider_config.json).",
     "toolQueued": "En file d'attente, en attente de la fin d'une autre application",
-    "toolElapsed": "{{time}} écoulé"
+    "toolElapsed": "{{time}} écoulé",
+    "notDetected": "Non détecté"
   },
   "appPage": {
     "moreActions": "Plus de propositions pour {{name}}",
@@ -4499,7 +4516,9 @@
       "attachFailed": "{{mode}} n'a pas pu se reconnecter la dernière fois, alors {{app}} est revenu au direct.",
       "officialLoginPaused": "La connexion officielle du Codex est suspendue",
       "officialLoginPausedBody": "Les modèles officiels ne peuvent pas être utilisés et vos discussions existantes sous Projets dans la barre latérale du Codex sont masquées pour le moment. Une fois le quota officiel rétabli, cliquez sur « Reprendre la connexion officielle », puis quittez complètement et rouvrez le Codex.",
-      "resumeOfficialLogin": "Reprendre la connexion officielle"
+      "resumeOfficialLogin": "Reprendre la connexion officielle",
+      "agyAdminGateway": "Une configuration Antigravity à l’échelle du système remplace les paramètres de CC Switch.",
+      "agyAdminGatewayBody": "{{path}} a une passerelle activée. Antigravity utilise d'abord l'URL, la clé, les modèles et les autres paramètres de ce fichier. Par conséquent, changer de fournisseur ici ou revenir à la connexion Google peut n'avoir aucun effet. CC Switch ne modifiera pas le fichier. Si votre entreprise l'a déployé, contactez votre administrateur. Si vous l'avez ajouté vous-même, renommez-le ou supprimez-le (nécessite des droits d'administrateur), puis redémarrez Antigravity."
     },
     "toast": {
       "enteredRoute": "{{app}} routage maintenant → {{provider}} .",
