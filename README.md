@@ -1,6 +1,6 @@
 # CC Switch — interface française
 
-**Traduction française de [CC Switch](https://github.com/farion1231/cc-switch) 4.0.48.**
+**Traduction française de [CC Switch](https://github.com/farion1231/cc-switch) 4.0.50.**
 L'interface est entièrement traduite, le français est la langue par défaut, et les huit langues
 d'origine (中文, 繁體中文, English, Deutsch, 日本語, 한국어, Русский, Türkçe) restent disponibles.
 
@@ -15,10 +15,10 @@ d'origine (中文, 繁體中文, English, Deutsch, 日本語, 한국어, Рус�
 
 | Élément | Valeur |
 |---|---|
-| Version upstream ciblée | **4.0.48** |
-| Version de cette traduction | **4.0.48-fr.1** |
-| Clés traduites | **4 988** (`src/i18n/locales/fr.json`) |
-| Binaire compilé | release **`v4.0.48-fr.1`** — `cc-switch.exe` (58,0 Mo) |
+| Version upstream ciblée | **4.0.50** |
+| Version de cette traduction | **4.0.50-fr.1** |
+| Clés traduites | **5 007** (`src/i18n/locales/fr.json`) |
+| Binaire compilé | release **`v4.0.50-fr.1`** — `cc-switch.exe` (58,2 Mo) |
 | Licence | MIT (upstream et traduction) |
 
 ## Ce que contient ce dépôt
@@ -40,7 +40,7 @@ Deux chemins, selon que tu veux le binaire prêt à l'emploi ou une reconstructi
 
 ### A. Binaire prêt (le plus simple)
 
-1. Télécharge `cc-switch.exe` depuis la [release `v4.0.48-fr.1`](../../releases/latest).
+1. Télécharge `cc-switch.exe` depuis la [release `v4.0.50-fr.1`](../../releases/latest).
 2. Place-le dans `patch\` (à côté des `.bat`).
 3. Ferme CC Switch, puis double-clique **`Appliquer-CC-Switch-FR.bat`**.
 
@@ -71,14 +71,14 @@ l'étape fautive.
 Restaurer-CC-Switch.bat
 ```
 
-Remet la 4.0.48 officielle. Pour revenir à une version antérieure conservée, copie le binaire
+Remet la 4.0.50 officielle. Pour revenir à une version antérieure conservée, copie le binaire
 correspondant dans `%LOCALAPPDATA%\Programs\CC Switch\`.
 
 ## Ce qui a été modifié
 
 | Fichier | Modification |
 |---|---|
-| `src/i18n/locales/fr.json` | ajout de la langue `fr` — 4 988 clés |
+| `src/i18n/locales/fr.json` | ajout de la langue `fr` — 5 007 clés |
 | `src/i18n/index.ts` | enregistrement i18next, chargement de la locale `fr` |
 | `src/i18n/languages.ts` | registre des langues : entrée `fr` (dérive le formulaire et les réglages) |
 | `src/types.ts` | type `Language` étendu |

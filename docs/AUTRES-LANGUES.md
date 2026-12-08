@@ -4,7 +4,7 @@ Le patch est un **pack de locale**, pas un bricolage franco-français. Remplacer
 code de langue est mécanique ; l'outillage autour, lui, est câblé sur le français et demande un
 renommage (liste en fin de document).
 
-> Ancres à jour de la **4.0.48**. Sur la 4.0.14, l'interface web se câblait dans trois fichiers
+> Ancres à jour de la **4.0.50**. Sur la 4.0.14, l'interface web se câblait dans trois fichiers
 > de plus (`useSettingsForm.ts`, `useDragSort.ts`, `GeneralSection.tsx`) : l'amont les dérive
 > désormais de `src/i18n/languages.ts`.
 

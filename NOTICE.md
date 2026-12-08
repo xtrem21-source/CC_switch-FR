@@ -15,7 +15,7 @@ d'origine n'est impliquée.
 |---|---|---|
 | `fichiers-modifies/src/**` | sources modifiées (ajout de la locale `fr`) | MIT, upstream + traduction |
 | `fichiers-modifies/cc-switch-fr.patch` | diff complet | MIT |
-| `fichiers-modifies/src/i18n/locales/fr.json` | 4 988 traductions | MIT pour l'apport des traducteurs |
+| `fichiers-modifies/src/i18n/locales/fr.json` | 5 007 traductions | MIT pour l'apport des traducteurs |
 | `*.bat`, `outils/**` | scripts d'installation, de mise à jour et de francisation | MIT |
 | `journaux/**` | journaux d'exécution, chemins personnels remplacés par `<utilisateur>` | MIT |
 | `docs/**` | notice d'origine et méthode | MIT |

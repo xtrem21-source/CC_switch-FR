@@ -1,6 +1,6 @@
 # CC Switch — French interface
 
-**French translation of [CC Switch](https://github.com/farion1231/cc-switch) 4.0.48.**
+**French translation of [CC Switch](https://github.com/farion1231/cc-switch) 4.0.50.**
 The whole interface is translated, French is the default language, and the eight original
 languages (中文, 繁體中文, English, Deutsch, 日本語, 한국어, Русский, Türkçe) stay available.
 
@@ -15,10 +15,10 @@ languages (中文, 繁體中文, English, Deutsch, 日本語, 한국어, Рус�
 
 | Item | Value |
 |---|---|
-| Upstream version targeted | **4.0.48** |
-| Version of this translation | **4.0.48-fr.1** |
-| Translated keys | **4,988** (`src/i18n/locales/fr.json`) |
-| Compiled binary | release **`v4.0.48-fr.1`** — `cc-switch.exe` (58.0 MB) |
+| Upstream version targeted | **4.0.50** |
+| Version of this translation | **4.0.50-fr.1** |
+| Translated keys | **5,007** (`src/i18n/locales/fr.json`) |
+| Compiled binary | release **`v4.0.50-fr.1`** — `cc-switch.exe` (58.2 MB) |
 | Licence | MIT (upstream and translation) |
 
 ## Repository layout
@@ -70,14 +70,14 @@ failing step.
 Restaurer-CC-Switch.bat
 ```
 
-Restores official 4.0.48. To return to an older build kept in `old/`, copy its binary into
+Restores official 4.0.50. To return to an older build kept in `old/`, copy its binary into
 `%LOCALAPPDATA%\Programs\CC Switch\`.
 
 ## What was changed
 
 | File | Change |
 |---|---|
-| `src/i18n/locales/fr.json` | new `fr` locale — 4,988 keys |
+| `src/i18n/locales/fr.json` | new `fr` locale — 5,007 keys |
 | `src/i18n/index.ts` | i18next registration, `fr` locale loading |
 | `src/i18n/languages.ts` | language registry: `fr` entry (drives the settings form and preferences) |
 | `src/types.ts` | `Language` union extended with `fr` |

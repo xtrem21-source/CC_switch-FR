@@ -3,7 +3,7 @@
 The patch is a **locale pack**, not a French-only hack. Replacing `fr` with another language
 code is mechanical; the tooling around it is French-keyed and needs a rename (listed at the end).
 
-> Anchors current as of **4.0.48**. On 4.0.14 the web UI was wired in three more files
+> Anchors current as of **4.0.50**. On 4.0.14 the web UI was wired in three more files
 > (`useSettingsForm.ts`, `useDragSort.ts`, `GeneralSection.tsx`): upstream now derives them from
 > `src/i18n/languages.ts`.
 
