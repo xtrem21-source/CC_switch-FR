@@ -1,0 +1,205 @@
+﻿
+=====================================================
+   CC Switch - mise a jour automatique en francais
+=====================================================
+
+Version installee : 4.0.48
+Recherche de la derniere version publiee...
+Derniere version publiee : 4.0.50
+
+Telechargement des sources v4.0.50 ...
+git.cmd : Cloning into 'C:\Users\<utilisateur>\AppData\Local\CCSwitchFR\src-4.0.50'...
+Au caractère J:\CC-Switch\PatchFR 4.0.48\repo-fr\outils\Maj-CC-Switch-FR.ps1:96 : 9
++         & $Program @Arguments 2> $errFile | Out-Host
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Cloning into 'C...\src-4.0.50'...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+warning: refs/tags/v4.0.50 e1712360cba44fba91a3ea5302f11efb0aa8cc53 is not a commit!
+Note: switching to 'b0950d3d7aec1bdc25b23ec89fb401349e533609'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+Updating files:  32% (762/2323)
+Updating files:  33% (767/2323)
+Updating files:  34% (790/2323)
+Updating files:  35% (814/2323)
+Updating files:  36% (837/2323)
+Updating files:  37% (860/2323)
+Updating files:  38% (883/2323)
+Updating files:  39% (906/2323)
+Updating files:  40% (930/2323)
+Updating files:  41% (953/2323)
+Updating files:  42% (976/2323)
+Updating files:  43% (999/2323)
+Updating files:  44% (1023/2323)
+Updating files:  45% (1046/2323)
+Updating files:  46% (1069/2323)
+Updating files:  47% (1092/2323)
+Updating files:  48% (1116/2323)
+Updating files:  49% (1139/2323)
+Updating files:  50% (1162/2323)
+Updating files:  51% (1185/2323)
+Updating files:  52% (1208/2323)
+Updating files:  53% (1232/2323)
+Updating files:  54% (1255/2323)
+Updating files:  55% (1278/2323)
+Updating files:  56% (1301/2323)
+Updating files:  57% (1325/2323)
+Updating files:  58% (1348/2323)
+Updating files:  59% (1371/2323)
+Updating files:  60% (1394/2323)
+Updating files:  61% (1418/2323)
+Updating files:  62% (1441/2323)
+Updating files:  63% (1464/2323)
+Updating files:  64% (1487/2323)
+Updating files:  65% (1510/2323)
+Updating files:  66% (1534/2323)
+Updating files:  67% (1557/2323)
+Updating files:  68% (1580/2323)
+Updating files:  69% (1603/2323)
+Updating files:  69% (1619/2323)
+Updating files:  70% (1627/2323)
+Updating files:  71% (1650/2323)
+Updating files:  72% (1673/2323)
+Updating files:  73% (1696/2323)
+Updating files:  74% (1720/2323)
+Updating files:  75% (1743/2323)
+Updating files:  76% (1766/2323)
+Updating files:  77% (1789/2323)
+Updating files:  78% (1812/2323)
+Updating files:  79% (1836/2323)
+Updating files:  80% (1859/2323)
+Updating files:  81% (1882/2323)
+Updating files:  82% (1905/2323)
+Updating files:  83% (1929/2323)
+Updating files:  84% (1952/2323)
+Updating files:  85% (1975/2323)
+Updating files:  86% (1998/2323)
+Updating files:  87% (2022/2323)
+Updating files:  88% (2045/2323)
+Updating files:  89% (2068/2323)
+Updating files:  90% (2091/2323)
+Updating files:  91% (2114/2323)
+Updating files:  92% (2138/2323)
+Updating files:  93% (2161/2323)
+Updating files:  94% (2184/2323)
+Updating files:  95% (2207/2323)
+Updating files:  96% (2231/2323)
+Updating files:  97% (2254/2323)
+Updating files:  98% (2277/2323)
+Updating files:  99% (2300/2323)
+Updating files: 100% (2323/2323)
+Updating files: 100% (2323/2323), done.
+Sources pretes : C:\Users\<utilisateur>\AppData\Local\CCSwitchFR\src-4.0.50
+
+Application de la francisation...
+  - src-tauri/Info.plist (patch)
+  - src-tauri/src/settings.rs (patch)
+  - src-tauri/src/tray.rs (patch)
+  - src-tauri/src/tray_panel.rs (patch)
+  - src/i18n/index.ts (patch)
+  - src/i18n/languages.ts (patch)
+  - src/types.ts (patch)
+  - tests/config/languages.json (patch)
+  - src/hooks/useSettingsForm.ts (deja conforme)
+  - src/components/settings/sections/GeneralSection.tsx (deja conforme)
+  - src/hooks/useDragSort.ts (deja conforme)
+  - traduction : fr.json (copie)
+  - traduction : en.json (entree Francais)
+  - traduction : zh.json (entree Francais)
+  - traduction : zh-TW.json (entree Francais)
+  - traduction : ja.json (entree Francais)
+  - traduction : tr.json (entree Francais)
+  - traduction : de.json (entree Francais)
+  - traduction : ko.json (entree Francais)
+  - traduction : ru.json (entree Francais)
+Francisation appliquee.
+
+Recherche des nouvelles chaines a traduire...
+
+Installation des dependances...
+Dependances installees.
+
+Verification des types TypeScript...
+  Types valides.
+
+Compilation de l application (cela peut prendre plusieurs minutes)...
+CARGO_TARGET_DIR=C:\Users\<utilisateur>\AppData\Local\CCSwitchFR\cargo-target
+pnpm.cmd :         Info Looking up installed tauri packages to check mismatched versions...
+Au caractère J:\CC-Switch\PatchFR 4.0.48\repo-fr\outils\Maj-CC-Switch-FR.ps1:96 : 9
++         & $Program @Arguments 2> $errFile | Out-Host
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (        Info Lo...hed versions...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+     Running beforeBuildCommand `pnpm run build:renderer`
+(node:246004) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please 
+update: `npm i baseline-browser-mapping@latest -D`
+Browserslist: browsers data (caniuse-lite) is 13 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[33m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: 
+https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+   Compiling cc-switch v4.0.50 (C:\Users\<utilisateur>\AppData\Local\CCSwitchFR\src-4.0.50\src-tauri)
+    Finished `release` profile [optimized] target(s) in 12m 56s
+       Built application at: C:\Users\<utilisateur>\AppData\Local\CCSwitchFR\cargo-target\release\cc-switch.exe
+
+Binaire construit : C:\Users\<utilisateur>\AppData\Local\CCSwitchFR\cargo-target\release\cc-switch.exe
+Taille : 55.5 Mo - version 4.0.50
+
+Installation du nouveau binaire...
+Ancienne version archivee dans old\4.0.48
+Binaire installe.
+Langue de l interface reglee sur francais.
+
+Recuperation du binaire officiel 4.0.50 pour la sauvegarde...
+Binaire officiel sauvegarde dans old\cc-switch.exe
+
+Mise a jour du correctif et des sources dans le dossier...
+git.cmd : Le chemin d'accès spécifié est introuvable.
+Au caractère J:\CC-Switch\PatchFR 4.0.48\repo-fr\outils\Maj-CC-Switch-FR.ps1:96 : 9
++         & $Program @Arguments 2> $errFile | Out-Host
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Le chemin d'acc...st introuvable.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+git.cmd : Le chemin d'accès spécifié est introuvable.
+Au caractère J:\CC-Switch\PatchFR 4.0.48\repo-fr\outils\Maj-CC-Switch-FR.ps1:96 : 9
++         & $Program @Arguments 2> $errFile | Out-Host
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Le chemin d'acc...st introuvable.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+git.cmd : Le chemin d'accès spécifié est introuvable.
+Au caractère J:\CC-Switch\PatchFR 4.0.48\repo-fr\outils\Maj-CC-Switch-FR.ps1:96 : 9
++         & $Program @Arguments 2> $errFile | Out-Host
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Le chemin d'acc...st introuvable.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+=====================================================
+   CC Switch 4.0.50 est installe en francais
+=====================================================
+
+Journal : J:\CC-Switch\PatchFR 4.0.48\repo-fr\journaux\maj-20261208-144006.log
